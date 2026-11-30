@@ -70,24 +70,20 @@ void QueueA::push(const T val) {
         } else {
             new_capacity = capacity_ * 2;
         }
-        
         T* new_data = new T[new_capacity];
-        
         for (std::ptrdiff_t i = 0; i < count_; ++i) {
             std::ptrdiff_t old_index = head_ + i;
             if (old_index >= capacity_) {
                 old_index -= capacity_;
             }
             new_data[i] = data_[old_index];
-        }
-        
+        } 
         delete[] data_;
         data_ = new_data;
         capacity_ = new_capacity;
         head_ = 0;
         tail_ = count_;
-    }
-    
+    }  
     data_[tail_] = val;
     tail_ += 1;
     if (tail_ == capacity_) {
@@ -125,19 +121,15 @@ void QueueA::swap(QueueA& src) noexcept {
     std::ptrdiff_t temp_capacity = capacity_;
     capacity_ = src.capacity_;
     src.capacity_ = temp_capacity;
-
     std::ptrdiff_t temp_count = count_;
     count_ = src.count_;
     src.count_ = temp_count;
-
     T* temp_data = data_;
     data_ = src.data_;
     src.data_ = temp_data; 
-
     std::ptrdiff_t temp_head = head_;
     head_ = src.head_;
     src.head_ = temp_head;
-
     std::ptrdiff_t temp_tail = tail_;
     tail_ = src.tail_;
     src.tail_ = temp_tail;
