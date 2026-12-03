@@ -6,7 +6,7 @@
 #include <cstdint>
 #include <stdexcept>
 
-class QueueA final {
+class QueueA {
 public:
     using T = std::int64_t;
     QueueA() = default;
